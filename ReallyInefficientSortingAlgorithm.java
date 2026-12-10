@@ -10,7 +10,6 @@ public class ReallyInefficientSortingAlgorithm {
         int runs = in.nextInt();
         double totalSumTime = 0;
         int[] array = new int[length];
-        SortVisualizer vis = new SortVisualizer(array);
         for(int i = 0; i<runs; i++){
             ArrayList<Integer> index = new ArrayList<>();
             for(int j = 0; j < length; j++){
@@ -23,7 +22,6 @@ public class ReallyInefficientSortingAlgorithm {
                 array[j] = index.remove(indexNum);
             }
 
-            vis.reset(); 
             double startTime = System.nanoTime();
             long totalChecks = 0;
             long totalSwaps = 0;
@@ -54,10 +52,8 @@ public class ReallyInefficientSortingAlgorithm {
                     if(lastLarge <= min)
                         break;
                     if(minIndex > maxIndex){
-                        vis.update(maxIndex, minIndex, 10000000);
                         array[maxIndex] = min;
                         array[minIndex] = max;
-                        vis.update(maxIndex, minIndex, 10000000);
                         minIndex = maxIndex;
                         totalSwaps++;
                     }
